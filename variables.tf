@@ -246,11 +246,14 @@ variable "rules" {
     }))
     conditions = optional(object({
       remote_address = optional(object({
-        operator         = optional(string, "Any")
+        # azurerm 5.0: operator is required and no longer accepts "Any"; match_values is required
+        operator         = string
         negate_condition = optional(bool, false)
-        match_values     = optional(list(string), [])
+        match_values     = list(string)
       }))
       request_method = optional(object({
+        # azurerm 5.0: operator is now required on conditions.request_method
+        operator         = string
         match_values     = list(string)
         negate_condition = optional(bool, false)
       }))
@@ -287,6 +290,8 @@ variable "rules" {
         transforms       = optional(list(string), [])
       })), [])
       request_scheme = optional(object({
+        # azurerm 5.0: operator is now required on conditions.request_scheme
+        operator         = string
         match_values     = list(string)
         negate_condition = optional(bool, false)
       }))
@@ -309,6 +314,8 @@ variable "rules" {
         transforms       = optional(list(string), [])
       })), [])
       http_version = optional(object({
+        # azurerm 5.0: operator is now required on conditions.http_version
+        operator         = string
         match_values     = list(string)
         negate_condition = optional(bool, false)
       }))
@@ -320,6 +327,8 @@ variable "rules" {
         transforms       = optional(list(string), [])
       })), [])
       is_device = optional(object({
+        # azurerm 5.0: operator is now required on conditions.device_type
+        operator         = string
         match_values     = list(string)
         negate_condition = optional(bool, false)
       }))
@@ -345,6 +354,8 @@ variable "rules" {
         transforms       = optional(list(string), [])
       })), [])
       ssl_protocol = optional(object({
+        # azurerm 5.0: operator is now required on conditions.ssl_protocol
+        operator         = string
         match_values     = list(string)
         negate_condition = optional(bool, false)
       }))
