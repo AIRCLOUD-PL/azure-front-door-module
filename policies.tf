@@ -37,7 +37,7 @@ resource "azurerm_subscription_policy_assignment" "default_policies" {
   for_each = var.enable_policy_assignments ? local.default_policy_assignments : {}
 
   name                 = each.value.name
-  subscription_id      = azurerm_cdn_frontdoor_profile.this.id
+  subscription_id      = data.azurerm_subscription.current.id
   policy_definition_id = each.value.policy_definition_id
   description          = each.value.description
   display_name         = each.value.display_name
@@ -48,7 +48,7 @@ resource "azurerm_subscription_policy_assignment" "custom_policies" {
   for_each = var.enable_policy_assignments ? var.policy_assignments : {}
 
   name                 = each.value.name
-  subscription_id      = azurerm_cdn_frontdoor_profile.this.id
+  subscription_id      = data.azurerm_subscription.current.id
   policy_definition_id = each.value.policy_definition_id
   description          = each.value.description
   display_name         = each.value.display_name

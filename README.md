@@ -45,7 +45,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "front_door" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-front-door-module.git?ref=v2.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-front-door-module.git?ref=v2.0.1"
 
   # required inputs
   environment            = "..."
@@ -61,7 +61,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "front_door" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-front-door-module.git?ref=v2.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-front-door-module.git?ref=v2.0.1"
 
   # Resource Configuration
   resource_group_name = "rg-frontdoor"
@@ -126,7 +126,7 @@ module "front_door" {
 
 ```hcl
 module "front_door_enterprise" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-front-door-module.git?ref=v2.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-front-door-module.git?ref=v2.0.1"
 
   # Resource Configuration
   resource_group_name = "rg-frontdoor-prod"
@@ -402,6 +402,7 @@ No modules.
 | [azurerm_subscription_policy_assignment.custom_policies](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/subscription_policy_assignment) | resource |
 | [azurerm_subscription_policy_assignment.default_policies](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/subscription_policy_assignment) | resource |
 | [azurerm_subscription_policy_assignment.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/subscription_policy_assignment) | resource |
+| [azurerm_subscription.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/subscription) | data source |
 
 ## Inputs
 
